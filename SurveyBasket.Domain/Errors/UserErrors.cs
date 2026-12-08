@@ -21,6 +21,8 @@
         public static readonly Error DuplicatedConfirmation
             = new(StatusCodes.Status409Conflict, "Email Confirmation Already Sent !..");
         public static readonly Error InvalidCode
-            = new(StatusCodes.Status400BadRequest, "Invalid Confirmation Code !..");
+            = new(StatusCodes.Status400BadRequest, "Invalid Code !..");
+        public static readonly Error ChangePasswordFailed
+            = new(StatusCodes.Status400BadRequest, "Failed to change password !..");
     }
 }

@@ -7,7 +7,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
 {
     private readonly IQuestionService _questionService = questionService;
 
-    [HttpGet("{questionId:alpha}")]
+    [HttpGet("{questionId}")]
     public async Task<IActionResult> Get([FromRoute]string pollId, [FromRoute]string questionId, CancellationToken cancellationToken)
     {
         var result = await _questionService.GetQuestionAsync(pollId, questionId, cancellationToken);
@@ -34,7 +34,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
             : result.ToProblem();
     }
 
-    [HttpPut("{questionId:alpha}")]
+    [HttpPut("{questionId}")]
     public async Task<IActionResult> Update([FromRoute]string pollId, [FromRoute]string questionId, [FromBody] QuestionRequest request, CancellationToken cancellationToken)
     {
         var result = await _questionService.UpdateQuestionAsync(pollId, questionId, request, cancellationToken);
@@ -43,7 +43,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
             : result.ToProblem();
     }
 
-    [HttpDelete("{questionId:alpha}")]
+    [HttpDelete("{questionId}")]
     public async Task<IActionResult> Delete([FromRoute]string pollId, [FromRoute]string questionId, CancellationToken cancellationToken)
     {
         var result = await _questionService.DeleteQuestionAsync(pollId, questionId, cancellationToken);
@@ -52,7 +52,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
             : result.ToProblem();
     }
 
-    [HttpPut("{questionId:alpha}/ToggleActive")]
+    [HttpPut("{questionId}/ToggleActive")]
     public async Task<IActionResult> ToggleActiveStatus([FromRoute]string pollId, [FromRoute]string questionId, CancellationToken cancellationToken)
     {
         var result = await _questionService.ToggleActiveStatusAsync(pollId, questionId, cancellationToken);

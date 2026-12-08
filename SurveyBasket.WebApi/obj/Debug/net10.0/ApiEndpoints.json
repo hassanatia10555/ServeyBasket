@@ -291,6 +291,22 @@
   },
   {
     "ContainingType": "SurveyBasket.WebApi.Controllers.AuthController",
+    "Method": "ForgetPassword",
+    "RelativePath": "Auth/forget-password",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SurveyBasket.Application.Contracts.Account.ForgetPassword.ForgetPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SurveyBasket.WebApi.Controllers.AuthController",
     "Method": "RefreshToken",
     "RelativePath": "Auth/get-refresh-token",
     "HttpMethod": "PUT",
@@ -355,6 +371,22 @@
   },
   {
     "ContainingType": "SurveyBasket.WebApi.Controllers.AuthController",
+    "Method": "ResetPassword",
+    "RelativePath": "Auth/reset-password",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SurveyBasket.Application.Contracts.Account.ResetPassword.ResetPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SurveyBasket.WebApi.Controllers.AuthController",
     "Method": "RevokeRefreshToken",
     "RelativePath": "Auth/revoke-refresh-token",
     "HttpMethod": "PUT",
@@ -364,6 +396,32 @@
       {
         "Name": "request",
         "Type": "SurveyBasket.Application.Contracts.Auth.RefreshToken.RefreshTokenRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SurveyBasket.WebApi.Controllers.AccountController",
+    "Method": "Info",
+    "RelativePath": "me",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SurveyBasket.WebApi.Controllers.AccountController",
+    "Method": "UpdateUserInformation",
+    "RelativePath": "me",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SurveyBasket.Application.Contracts.Account.UserInformation.UpdateUserInformationRequest",
         "IsRequired": true
       }
     ],

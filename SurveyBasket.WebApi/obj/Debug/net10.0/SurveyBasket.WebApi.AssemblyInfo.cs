@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SurveyBasket.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+019f69bd8eb921529b8bbe8fe22d9e16e86b7319")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65a360ad40a2d603ce17690b79bab1ca9cfdf265")]
 [assembly: System.Reflection.AssemblyProductAttribute("SurveyBasket.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SurveyBasket.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

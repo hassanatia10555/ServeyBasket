@@ -1,11 +1,8 @@
 using Hangfire;
-using Hangfire.Dashboard;
 using HangfireBasicAuthenticationFilter;
-using Microsoft.OpenApi;
 using Serilog;
 using SurveyBasket.Application.Interfaces.NotificationService;
 using SurveyBasket.Infrastructure.Extensions;
-using SurveyBasket.WebApi.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 

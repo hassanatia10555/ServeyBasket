@@ -34,3 +34,4 @@ D:\Users\hassan\Desktop\My\Projects\ServeyBasket\SurveyBasket.Application\obj\De
 D:\Users\hassan\Desktop\My\Projects\ServeyBasket\SurveyBasket.Application\obj\Debug\net10.0\SurveyBasket.Application.pdb
 D:\Users\hassan\Desktop\My\Projects\ServeyBasket\SurveyBasket.Application\obj\Debug\net10.0\SurveyBasket.Application.genruntimeconfig.cache
 D:\Users\hassan\Desktop\My\Projects\ServeyBasket\SurveyBasket.Application\obj\Debug\net10.0\ref\SurveyBasket.Application.dll
+D:\Users\hassan\Desktop\My\Projects\ServeyBasket\SurveyBasket.Application\bin\Debug\net10.0\SurveyBasket.Application.runtimeconfig.dev.json

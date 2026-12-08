@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using SurveyBasket.Application.Contracts.Account.UserInformation;
 using SurveyBasket.Application.Contracts.Answer;
 using SurveyBasket.Application.Contracts.Poll;
 using SurveyBasket.Application.Contracts.Question;
@@ -45,6 +46,9 @@ namespace Core.Mapping
 
             config.NewConfig<RegisterRequest, ApplicationUser>()
                 .Map(dest=>dest.UserName , src => src.Email)
+                .TwoWays();            
+
+            config.NewConfig<GetUserInformationResponse, ApplicationUser>()
                 .TwoWays();            
         }
     }

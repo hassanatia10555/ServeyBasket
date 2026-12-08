@@ -7,6 +7,7 @@ namespace SurveyBasket.Domain.Constants
     public enum NotificationMessageType
     {
         ConfirmationEmail ,
-        NewPoll
+        NewPoll ,
+        PasswordResetEmail
     }
 }
