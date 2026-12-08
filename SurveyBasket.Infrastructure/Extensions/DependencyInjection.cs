@@ -4,6 +4,7 @@ using SurveyBasket.Application.Interfaces.NotificationService.Abstractions;
 using SurveyBasket.Infrastructure.Services.EmailService;
 using SurveyBasket.Infrastructure.Services.EmailService.Abstractions.Email;
 using SurveyBasket.Infrastructure.Services.EmailService.ConfirmationEmail;
+using SurveyBasket.Infrastructure.Services.EmailService.PasswordResetEmail;
 using SurveyBasket.Infrastructure.Services.NotificationService.Abstractions;
 
 namespace SurveyBasket.Infrastructure.Extensions
@@ -38,6 +39,15 @@ namespace SurveyBasket.Infrastructure.Extensions
                     NotificationChannel.Email,
                     NotificationMessageType.ConfirmationEmail,
                     typeof(ConfirmationEmailTemplateModel)
+                ));
+
+            services.AddKeyedTransient<
+                IMessageBodyBuilder<PasswordResetEmailTemplateModel>,
+                PasswordResetEmailMessageBodyBuilder>(
+                (
+                    NotificationChannel.Email,
+                    NotificationMessageType.PasswordResetEmail,
+                    typeof(PasswordResetEmailTemplateModel)
                 ));
 
             services.AddKeyedTransient<

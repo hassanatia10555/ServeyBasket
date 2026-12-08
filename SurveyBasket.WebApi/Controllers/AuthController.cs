@@ -1,10 +1,17 @@
-﻿namespace SurveyBasket.WebApi.Controllers
+﻿using SurveyBasket.Application.Contracts.Account.ChangePassword;
+using SurveyBasket.Application.Contracts.Account.ForgetPassword;
+using SurveyBasket.Application.Contracts.Account.ResetPassword;
+
+namespace SurveyBasket.WebApi.Controllers
 {
     [Route("[controller]")]
     [ApiController]
-    public class AuthController(IAuthService authService) : ControllerBase
+    public class AuthController(
+        IAuthService authService,
+        IAccountService accountService) : ControllerBase
     {
         public IAuthService _authService = authService;
+        public IAccountService _accountService = accountService;
 
         [HttpPost]
         [Route("login")]
@@ -65,6 +72,6 @@
             return result.IsSuccess ?
                 Ok("Token Revoked Successfuly.")
                : result.ToProblem();
-        }    
+        }
     }
 }

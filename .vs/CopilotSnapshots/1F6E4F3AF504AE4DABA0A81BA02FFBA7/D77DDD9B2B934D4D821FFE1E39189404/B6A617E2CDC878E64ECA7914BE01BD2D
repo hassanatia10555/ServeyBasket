@@ -1,0 +1,37 @@
+﻿using SurveyBasket.Application.Contracts.Account.UserInformation;
+using System.Security.Claims;
+
+namespace SurveyBasket.Application.Services
+{
+    internal class AccountService(
+        IApplicationDbContext dbContext,
+        IIdentityService identity) : IAccountService
+    {
+        private readonly IApplicationDbContext _dbContext = dbContext;
+        private readonly IIdentityService _identity = identity;
+
+        public async Task<Result<GetUserInformationResponse>> GetUserInformationAsync(string userId, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var result = await _identity.FindAsync<GetUserInformationResponse>
+                (x => x.Id == userId, cancellationToken);
+
+            return Result.Success(result);
+        }
+
+        public async Task<Result> UpdateUserInformationAsync(string userId, UpdateUserInformationRequest request, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            await dbContext.Set<ApplicationUser>()
+                .Where(user => user.Id == userId)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(user => user.FirstName, request.FirstName)
+                    .SetProperty(user => user.LastName, request.LastName)
+                    .SetProperty(user => user.Email, request.Email)
+                    .SetProperty(user => user.NormalizedEmail, request.Email.ToUpper()), cancellationToken);
+            return Result.Success();
+        }
+    }
+}

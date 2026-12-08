@@ -11,7 +11,6 @@ namespace SurveyBasket.Application.Services
           IMapper mapper,
           ILogger<AuthService> logger,
           IIdentityService identityService,
-          IHttpContextAccessor httpContextAccessor,
           INotificationSenderFactory notificationSender,
           IMessageBodyBuilderFactory confirmationEmailMessage) : IAuthService
     {
@@ -20,7 +19,6 @@ namespace SurveyBasket.Application.Services
         private readonly IMapper _mapper = mapper;
         private readonly ILogger<AuthService> _logger = logger;
         private readonly IIdentityService _identityService = identityService;
-        private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
         private readonly INotificationSenderFactory _notificationSenderFactory = notificationSender;
         private readonly IMessageBodyBuilderFactory _confirmationEmailMessageFactory = confirmationEmailMessage;
 
@@ -29,11 +27,12 @@ namespace SurveyBasket.Application.Services
             cancellationToken.ThrowIfCancellationRequested();
 
             // check user 
-            if (await _identityService.FindByEmailAsync(request.Email) is not ApplicationUser user)
+            if (await _identityService.FindByEmailAsync(request.Email , cancellationToken) is not ApplicationUser user)
                 return Result.Failure<LoginResponse>(UserErrors.IvalidCredentials);
 
             // validate pass 
-            var result = await _identityService.PasswordSignInAsync(user, request.Password, false, false);
+            var result = await _identityService.PasswordSignInAsync(
+                user, request.Password, false, false);
 
             // generate Jwt token
             if (result.Succeeded)
@@ -55,24 +54,25 @@ namespace SurveyBasket.Application.Services
 
                 return Result.Success(objToReturn);
             }
-            return Result.Failure<LoginResponse>(result.IsNotAllowed ? UserErrors.EmailNotConfirmed : UserErrors.UserNotFound);
+            return Result.Failure<LoginResponse>(
+                result.IsNotAllowed ? UserErrors.EmailNotConfirmed : UserErrors.UserNotFound);
         }
         public async Task<Result> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (await _identityService.FindByEmailAsync(request.Email) is not null)
+            if (await _identityService.FindByEmailAsync(request.Email, cancellationToken) is not null)
                 return Result.Failure(UserErrors.DuplicatedEmail);
 
             var user = _mapper.Map<ApplicationUser>(request);
 
-            var result = await _identityService.CreateAsync(user, request.Password);
+            var result = await _identityService.CreateAsync(user, request.Password, cancellationToken);
 
             if (result.Succeeded)
             {
                 // generate email confirmation token
 
-                var code = await _identityService.GenerateEmailConfirmationTokenAsync(user);
+                var code = await _identityService.GenerateEmailConfirmationTokenAsync(user, cancellationToken);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
 
                 _logger.LogInformation(
@@ -86,19 +86,19 @@ namespace SurveyBasket.Application.Services
 
             return Result.Failure(UserErrors.IvalidCredentials);
         }
-        public async Task<Result> ResendConfirmationEmailAsync(ResendConfirmationEmailRequest request, CancellationToken cancellation)
+        public async Task<Result> ResendConfirmationEmailAsync(ResendConfirmationEmailRequest request, CancellationToken cancellationToken)
         {
-            cancellation.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested();
 
             // check email exists 
-            if (await _identityService.FindByEmailAsync(request.Email) is not ApplicationUser user)
+            if (await _identityService.FindByEmailAsync(request.Email, cancellationToken) is not ApplicationUser user)
                 return Result.Success(); //  we return success even if the user is not found.
 
             if (user.EmailConfirmed)
                 return Result.Failure(UserErrors.DuplicatedConfirmation);
 
             // generate email confirmation token
-            var code = await _identityService.GenerateEmailConfirmationTokenAsync(user);
+            var code = await _identityService.GenerateEmailConfirmationTokenAsync(user, cancellationToken);
             code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
 
             _logger.LogInformation(
@@ -110,11 +110,11 @@ namespace SurveyBasket.Application.Services
 
             return Result.Success();
         }
-        public async Task<Result> ConfirmEmailAsync(ConfirmEmailRequest request, CancellationToken cancellation)
+        public async Task<Result> ConfirmEmailAsync(ConfirmEmailRequest request, CancellationToken cancellationToken)
         {
-            cancellation.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested();
 
-            if (await _identityService.FindByIdAsync(request.UserId) is not ApplicationUser user)
+            if (await _identityService.FindByIdAsync(request.UserId , cancellationToken) is not ApplicationUser user)
                 return Result.Failure(UserErrors.InvalidCode);
 
             if (user.EmailConfirmed)
@@ -132,7 +132,7 @@ namespace SurveyBasket.Application.Services
                 return Result.Failure(UserErrors.InvalidCode);
             }
 
-            var result = await _identityService.ConfirmEmailAsync(user, code);
+            var result = await _identityService.ConfirmEmailAsync(user, code, cancellationToken);
 
             if (result.Succeeded)
                 return Result.Success();
@@ -218,14 +218,9 @@ namespace SurveyBasket.Application.Services
             var notificationSender =
                 _notificationSenderFactory.Create(NotificationChannel.Email);
 
-            //var sentResult = await notificationSender.SendAsync(
-            //    user.Email!,
-            //    message
-            //    , "Conifirmation Email");
-
             BackgroundJob.Enqueue(() => notificationSender.SendAsync(user.Email!,
                 message
-                , "✅ Conifirmation Email"));
+                , "✅ Confirmation Email"));
 
             await Task.CompletedTask;
         }

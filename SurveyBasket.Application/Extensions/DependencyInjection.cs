@@ -20,6 +20,7 @@ namespace SurveyBasket.Application.Extensions
             services.AddScoped<IVoteService, VoteService>();
             services.AddScoped<IResultsService, ResultsService>();
             services.AddScoped<IPollNotificationService, PollNotificationService>();
+            services.AddScoped<IAccountService, AccountService>();
 
             return services;
         }
