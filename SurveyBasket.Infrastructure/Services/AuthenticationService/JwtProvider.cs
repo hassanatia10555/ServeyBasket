@@ -1,10 +1,13 @@
-﻿namespace SurveyBasket.Infrastructure.Services.Authentication
+﻿using System.Text.Json;
+
+namespace SurveyBasket.Infrastructure.Services.AuthenticationService
 {
     public class JwtProvider(IOptions<JwtOptions> jwtOptions) : IJwtProvider
     {
         private readonly JwtOptions _jwtOptions = jwtOptions.Value;
 
-        public (string Token, int Expiration) GenerateJwtToken(ApplicationUser user)
+        public (string Token, int Expiration) GenerateJwtToken(
+            ApplicationUser user, IEnumerable<string> roles, IEnumerable<string> permissions)
         {
             var now = DateTime.UtcNow;
 
@@ -17,7 +20,9 @@
                 new(JwtRegisteredClaimNames.Email, user.Email!),
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new(JwtRegisteredClaimNames.GivenName, user.FirstName),
-                new(JwtRegisteredClaimNames.FamilyName, user.LastName)
+                new(JwtRegisteredClaimNames.FamilyName, user.LastName),
+                new(nameof(roles),JsonSerializer.Serialize(roles),JsonClaimValueTypes.JsonArray),
+                new(nameof(permissions),JsonSerializer.Serialize(permissions),JsonClaimValueTypes.JsonArray),
             ];
 
             var key = new SymmetricSecurityKey(

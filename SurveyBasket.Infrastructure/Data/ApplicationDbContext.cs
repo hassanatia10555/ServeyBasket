@@ -3,7 +3,7 @@
 namespace SurveyBasket.Infrastructure.Data
 {
     public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> dbContextOptions)
-                            : IdentityDbContext<ApplicationUser>(dbContextOptions)
+                            : IdentityDbContext<ApplicationUser, ApplicationRole, string>(dbContextOptions)
                             , IApplicationDbContext
     {
 
@@ -26,14 +26,6 @@ namespace SurveyBasket.Infrastructure.Data
                     foreignKey.DeleteBehavior = DeleteBehavior.Restrict;
                 }
             }
-
-            modelBuilder.Entity<ApplicationUser>().ToTable("Users", "Auth");
-            modelBuilder.Entity<IdentityRole>().ToTable("Roles", "Auth");
-            modelBuilder.Entity<IdentityUserRole<string>>().ToTable("UserRoles", "Auth");            
-            modelBuilder.Entity<IdentityUserClaim<string>>().ToTable("UserClaims", "Auth");
-            modelBuilder.Entity<IdentityUserLogin<string>>().ToTable("UserLogins", "Auth");
-            modelBuilder.Entity<IdentityRoleClaim<string>>().ToTable("RoleClaims", "Auth");
-            modelBuilder.Entity<IdentityUserToken<string>>().ToTable("UserTokens", "Auth");
         }
     }
 }

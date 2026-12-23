@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SurveyBasket.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65a360ad40a2d603ce17690b79bab1ca9cfdf265")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05913d8517f93421eac763b798c6cde275ae3bf3")]
 [assembly: System.Reflection.AssemblyProductAttribute("SurveyBasket.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SurveyBasket.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -11,6 +11,6 @@
 
         public DateTime? RevokedOn { get; set; }
 
-        public bool IsActive => DateTime.UtcNow < ExpiresOn && RevokedOn is null ;
+        public bool IsActive => DateTime.UtcNow < ExpiresOn && RevokedOn is null;
     }
 }

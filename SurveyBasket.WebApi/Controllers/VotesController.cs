@@ -1,8 +1,11 @@
-﻿namespace SurveyBasket.WebApi.Controllers
+﻿using SurveyBasket.Domain.Constants;
+using SurveyBasket.Infrastructure.Services.AuthenticationService;
+
+namespace SurveyBasket.WebApi.Controllers
 {
     [Route("api/Polls/{pollId}/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = DefaultRoles.MemberRole)]
     public class VotesController(IVoteService voteService) : ControllerBase
     {
         private readonly IVoteService _voteService = voteService;
@@ -18,7 +21,6 @@
               ? Ok(result.Value)
               : result.ToProblem();
         }
-
         [HttpPost("submit")]
         public async Task<IActionResult> CreateVoteAsync([FromRoute]string pollId, VoteRequest request, CancellationToken cancellationToken)
         {

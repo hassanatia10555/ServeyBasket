@@ -17,37 +17,10 @@ namespace SurveyBasket.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedName")
-                        .IsUnique()
-                        .HasDatabaseName("RoleNameIndex")
-                        .HasFilter("[NormalizedName] IS NOT NULL");
-
-                    b.ToTable("Roles", "Auth");
-                });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
@@ -72,6 +45,113 @@ namespace SurveyBasket.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("RoleClaims", "Auth");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClaimType = "permissions",
+                            ClaimValue = "Polls.Create",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ClaimType = "permissions",
+                            ClaimValue = "Polls.Read",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ClaimType = "permissions",
+                            ClaimValue = "Polls.Update",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ClaimType = "permissions",
+                            ClaimValue = "Polls.Delete",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ClaimType = "permissions",
+                            ClaimValue = "Questions.Create",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ClaimType = "permissions",
+                            ClaimValue = "Questions.Read",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ClaimType = "permissions",
+                            ClaimValue = "Questions.Update",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ClaimType = "permissions",
+                            ClaimValue = "Questions.Delete",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ClaimType = "permissions",
+                            ClaimValue = "Users.Create",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ClaimType = "permissions",
+                            ClaimValue = "Users.Read",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ClaimType = "permissions",
+                            ClaimValue = "Users.Update",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ClaimType = "permissions",
+                            ClaimValue = "Roles.Create",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ClaimType = "permissions",
+                            ClaimValue = "Roles.Read",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ClaimType = "permissions",
+                            ClaimValue = "Roles.Update",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ClaimType = "permissions",
+                            ClaimValue = "Answers.Read",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -96,7 +176,7 @@ namespace SurveyBasket.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserClaims", "Auth");
+                    b.ToTable("AspNetUserClaims", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
@@ -118,7 +198,7 @@ namespace SurveyBasket.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserLogins", "Auth");
+                    b.ToTable("AspNetUserLogins", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
@@ -134,6 +214,13 @@ namespace SurveyBasket.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("UserRoles", "Auth");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "35dd0002-6a93-4b14-ab62-631d38bef06c",
+                            RoleId = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -152,7 +239,7 @@ namespace SurveyBasket.Infrastructure.Migrations
 
                     b.HasKey("UserId", "LoginProvider", "Name");
 
-                    b.ToTable("UserTokens", "Auth");
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("SurveyBasket.Domain.Models.Answer", b =>
@@ -178,6 +265,59 @@ namespace SurveyBasket.Infrastructure.Migrations
                     b.HasIndex("QuestionId");
 
                     b.ToTable("Answers", "dbo");
+                });
+
+            modelBuilder.Entity("SurveyBasket.Domain.Models.ApplicationRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("Roles", "Auth");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "c1f9a0e8-3b2e-4f5b-9d2c-1f6e8a7c9e2d",
+                            ConcurrencyStamp = "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6",
+                            IsDefault = false,
+                            IsDeleted = false,
+                            Name = "AdminRole",
+                            NormalizedName = "ADMINROLE"
+                        },
+                        new
+                        {
+                            Id = "d2g0b1f9-4c3f-5g6c-0e3d-2g7f9b8d0e3f",
+                            ConcurrencyStamp = "b2c3d4e5-f6g7-8h9i-0j1k-l2m3n4o5p6q7",
+                            IsDefault = true,
+                            IsDeleted = false,
+                            Name = "MemberRole",
+                            NormalizedName = "MEMBERROLE"
+                        });
                 });
 
             modelBuilder.Entity("SurveyBasket.Domain.Models.ApplicationUser", b =>
@@ -254,6 +394,26 @@ namespace SurveyBasket.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("Users", "Auth");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "35dd0002-6a93-4b14-ab62-631d38bef06c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "201768b0-dcb9-441d-918f-b59ad401d39a",
+                            Email = "admin@survey-basket.com",
+                            EmailConfirmed = true,
+                            FirstName = "Survey Basket",
+                            LastName = "Admin",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@SURVEY-BASKET.COM",
+                            NormalizedUserName = "ADMIN@SURVEY-BASKET.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPXGg+x2rPwwtnW6KPJeUGtLwSx4N4z7R0QizSM6nZThZHyToFrpCgPHi7ovjosXCg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "27482AD103834C42BCFB7BDECFF66D6C",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@survey-basket.com"
+                        });
                 });
 
             modelBuilder.Entity("SurveyBasket.Domain.Models.Poll", b =>
@@ -387,7 +547,7 @@ namespace SurveyBasket.Infrastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("SurveyBasket.Domain.Models.ApplicationRole", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -414,7 +574,7 @@ namespace SurveyBasket.Infrastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("SurveyBasket.Domain.Models.ApplicationRole", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)

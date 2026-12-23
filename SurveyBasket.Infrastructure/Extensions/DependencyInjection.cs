@@ -1,9 +1,16 @@
 ﻿using Hangfire;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 using SurveyBasket.Application.Contracts.TemplateModels;
 using SurveyBasket.Application.Interfaces.NotificationService.Abstractions;
-using SurveyBasket.Infrastructure.Services.EmailService;
-using SurveyBasket.Infrastructure.Services.EmailService.Abstractions.Email;
+using SurveyBasket.Infrastructure.Data;
+using SurveyBasket.Infrastructure.Interceptors;
+using SurveyBasket.Infrastructure.Services.Authentication;
+using SurveyBasket.Infrastructure.Services.AuthenticationService;
+using SurveyBasket.Infrastructure.Services.EmailService.Abstractions;
 using SurveyBasket.Infrastructure.Services.EmailService.ConfirmationEmail;
+using SurveyBasket.Infrastructure.Services.EmailService.NewPollEmail;
 using SurveyBasket.Infrastructure.Services.EmailService.PasswordResetEmail;
 using SurveyBasket.Infrastructure.Services.NotificationService.Abstractions;
 
@@ -28,6 +35,8 @@ namespace SurveyBasket.Infrastructure.Extensions
             services.AddScoped<ICurrentUserService, CurrentUserService>();
             services.AddScoped<INotificationSenderFactory, NotificationSenderFactory>();
             services.AddScoped<IMessageBodyBuilderFactory, MessageBodyBuilderFactory>();
+            services.AddScoped<IRoleManager, RoleManager>();
+            services.AddScoped<IUserManager, UserManager>();
 
             services.AddKeyedTransient
                 <INotificationSender, EmailNotificationSender>(NotificationChannel.Email);
@@ -59,6 +68,9 @@ namespace SurveyBasket.Infrastructure.Extensions
                     typeof(NewPollEmailTemplateModel)
                 ));
 
+            services.AddTransient<IAuthorizationHandler, PermissionAuthorizationHandler>();
+            services.AddTransient<IAuthorizationPolicyProvider, PermissionAuthorizationPolicyProvider>();
+
             services.AddScoped<AuditInterceptor>();
             services.AddHttpContextAccessor();
             return services;
@@ -79,7 +91,7 @@ namespace SurveyBasket.Infrastructure.Extensions
         }
         private static IServiceCollection AddIdentityServices(this IServiceCollection services)
         {
-            services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
             {
                 options.Password.RequiredLength = 8;
                 options.User.RequireUniqueEmail = true;
@@ -91,7 +103,7 @@ namespace SurveyBasket.Infrastructure.Extensions
             return services;
         }
         private static IServiceCollection AddJwtConfig(
-                 this IServiceCollection services)
+            this IServiceCollection services)
         {
             services.AddSingleton<IJwtProvider, JwtProvider>();
 
@@ -132,7 +144,6 @@ namespace SurveyBasket.Infrastructure.Extensions
 
             return services;
         }
-
         private static IServiceCollection AddHangfireServices(
             this IServiceCollection services,
             IConfiguration configuration)
@@ -148,6 +159,5 @@ namespace SurveyBasket.Infrastructure.Extensions
 
             return services;
         }
-
     }
 }

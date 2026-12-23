@@ -1,4 +1,5 @@
 ﻿using Hangfire;
+using Microsoft.AspNetCore.Identity;
 using SurveyBasket.Application.Contracts.TemplateModels;
 using SurveyBasket.Application.Interfaces.NotificationService.Abstractions;
 using SurveyBasket.Domain.Constants;
@@ -12,7 +13,11 @@ namespace SurveyBasket.Application.Services
           ILogger<AuthService> logger,
           IIdentityService identityService,
           INotificationSenderFactory notificationSender,
-          IMessageBodyBuilderFactory confirmationEmailMessage) : IAuthService
+          IMessageBodyBuilderFactory confirmationEmailMessage,
+          IApplicationDbContext context,
+          IRoleManager roleManager,
+          IUserManager userManager
+          ) : IAuthService
     {
         private readonly IJwtProvider _jwtProvider = jwtProvider;
         private readonly IRefreshTokenService _refreshTokenServise = refreshTokenService;
@@ -21,13 +26,16 @@ namespace SurveyBasket.Application.Services
         private readonly IIdentityService _identityService = identityService;
         private readonly INotificationSenderFactory _notificationSenderFactory = notificationSender;
         private readonly IMessageBodyBuilderFactory _confirmationEmailMessageFactory = confirmationEmailMessage;
+        private readonly IApplicationDbContext _context = context;
+        private readonly IRoleManager _roleManager = roleManager;
+        private readonly IUserManager _userManager = userManager;
 
         public async Task<Result<LoginResponse>> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
             // check user 
-            if (await _identityService.FindByEmailAsync(request.Email , cancellationToken) is not ApplicationUser user)
+            if (await _identityService.FindByEmailAsync(request.Email, cancellationToken) is not ApplicationUser user)
                 return Result.Failure<LoginResponse>(UserErrors.IvalidCredentials);
 
             // validate pass 
@@ -37,7 +45,10 @@ namespace SurveyBasket.Application.Services
             // generate Jwt token
             if (result.Succeeded)
             {
-                var jwtToken = _jwtProvider.GenerateJwtToken(user);
+                (IEnumerable<string> roles, IEnumerable<string> permissions) =
+                    await GetRolesAndPermissionsAsync(user, cancellationToken);
+
+                var jwtToken = _jwtProvider.GenerateJwtToken(user, roles, permissions);
 
                 // generate refresh token 
                 var refreshToken
@@ -80,7 +91,7 @@ namespace SurveyBasket.Application.Services
                     user.Id, user.Email, code);
 
                 await SendConfirmationEmailAsync(user);
-                 
+
                 return Result.Success();
             }
 
@@ -114,7 +125,7 @@ namespace SurveyBasket.Application.Services
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (await _identityService.FindByIdAsync(request.UserId , cancellationToken) is not ApplicationUser user)
+            if (await _identityService.FindByIdAsync(request.UserId, cancellationToken) is not ApplicationUser user)
                 return Result.Failure(UserErrors.InvalidCode);
 
             if (user.EmailConfirmed)
@@ -135,7 +146,15 @@ namespace SurveyBasket.Application.Services
             var result = await _identityService.ConfirmEmailAsync(user, code, cancellationToken);
 
             if (result.Succeeded)
+            {
+                _logger.LogInformation(
+                    "Email confirmed successfully. User ID: {UserId} \n, Email: {Email}",
+                    user.Id, user.Email);
+
+                await _userManager.AddToRoleAsync(user, DefaultRoles.MemberRole);
+
                 return Result.Success();
+            }
 
             return Result.Failure(UserErrors.InvalidCode);
         }
@@ -167,7 +186,10 @@ namespace SurveyBasket.Application.Services
                 return Result.Failure<RefreshTokenResponse>(UserErrors.RevokingToken);
 
             // create new tokens 
-            var newJwtToken = _jwtProvider.GenerateJwtToken(applicationUser);
+            (IEnumerable<string> roles, IEnumerable<string> permissions) =
+                await GetRolesAndPermissionsAsync(applicationUser, cancellationToken);
+
+            var newJwtToken = _jwtProvider.GenerateJwtToken(applicationUser, roles, permissions);
 
             var newRefreshToken =
                                  await _refreshTokenServise.AssignRefreshTokenAsync(applicationUser,
@@ -201,10 +223,10 @@ namespace SurveyBasket.Application.Services
                 return Result.Failure(UserErrors.RevokingToken);
 
             return Result.Success();
-        } 
+        }
         private async Task SendConfirmationEmailAsync(ApplicationUser user)
         {
-            var messageBuilder = 
+            var messageBuilder =
                 _confirmationEmailMessageFactory.Create<ConfirmationEmailTemplateModel>(
     NotificationChannel.Email, NotificationMessageType.ConfirmationEmail);
 
@@ -223,6 +245,22 @@ namespace SurveyBasket.Application.Services
                 , "✅ Confirmation Email"));
 
             await Task.CompletedTask;
+        }
+        private async Task<(IEnumerable<string> Roles, IEnumerable<string> Permissions)> GetRolesAndPermissionsAsync(ApplicationUser user, CancellationToken cancellationToken)
+        {
+            var userRoles = await _userManager.GetRolesAsync(user);
+
+            var userPermissions = (
+                from r in await _context.Set<ApplicationRole>().ToListAsync(cancellationToken)
+                join rc in await _context.Set<IdentityRoleClaim<string>>().ToListAsync(cancellationToken)
+                on r.Id equals rc.RoleId
+                where userRoles.Contains(r.Name)
+                select rc.ClaimValue
+                )
+                .Distinct()
+                .ToList();
+
+            return (userRoles, userPermissions);
         }
     }
 }

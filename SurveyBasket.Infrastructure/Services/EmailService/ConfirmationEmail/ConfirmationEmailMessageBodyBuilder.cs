@@ -1,5 +1,5 @@
 ﻿using SurveyBasket.Application.Contracts.TemplateModels;
-using SurveyBasket.Infrastructure.Services.EmailService.Abstractions.Email;
+using SurveyBasket.Infrastructure.Services.EmailService.Abstractions;
 
 namespace SurveyBasket.Infrastructure.Services.EmailService.ConfirmationEmail
 {

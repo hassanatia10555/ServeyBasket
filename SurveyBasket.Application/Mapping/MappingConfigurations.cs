@@ -49,6 +49,9 @@ namespace Core.Mapping
                 .TwoWays();            
 
             config.NewConfig<GetUserInformationResponse, ApplicationUser>()
+                .TwoWays();  
+            
+            config.NewConfig<ApplicationRole, RoleResponse>()
                 .TwoWays();            
         }
     }
