@@ -1,7 +1,12 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.webapi\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|solutionrelative:surveybasket.webapi\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +14,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,6 +31,20 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{a5174402-226b-48da-aa5c-91376ed45871}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RolesController.cs",
+              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\RolesController.cs",
+              "RelativeDocumentMoniker": "SurveyBasket.WebApi\\Controllers\\RolesController.cs",
+              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\RolesController.cs",
+              "RelativeToolTip": "SurveyBasket.WebApi\\Controllers\\RolesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T17:49:37.011Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

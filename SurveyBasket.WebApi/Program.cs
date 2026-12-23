@@ -42,28 +42,28 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-app.UseHangfireDashboard("/Jops", new DashboardOptions
-{
-    Authorization =
-    [
-        new HangfireCustomBasicAuthenticationFilter
-        {
-            User = app.Configuration.GetValue<string>("HangfireSettings:User"),
-            Pass = app.Configuration.GetValue<string>("HangfireSettings:Pass")
-        }
-    ],
-    DashboardTitle = " Suervey Basket Dashboard ",
-    //IsReadOnlyFunc = (DashboardContext context)=>true
-});
+//app.UseHangfireDashboard("/Jops", new DashboardOptions
+//{
+//    Authorization =
+//    [
+//        new HangfireCustomBasicAuthenticationFilter
+//        {
+//            User = app.Configuration.GetValue<string>("HangfireSettings:User"),
+//            Pass = app.Configuration.GetValue<string>("HangfireSettings:Pass")
+//        }
+//    ],
+//    DashboardTitle = " Suervey Basket Dashboard ",
+//    //IsReadOnlyFunc = (DashboardContext context)=>true
+//});
 
-var scopeFactory = app.Services.GetRequiredService<IServiceProvider>();
-using var scope = scopeFactory.CreateAsyncScope();
-var notificationService = scope.ServiceProvider.GetRequiredService<IPollNotificationService>();
+//var scopeFactory = app.Services.GetRequiredService<IServiceProvider>();
+//using var scope = scopeFactory.CreateAsyncScope();
+//var notificationService = scope.ServiceProvider.GetRequiredService<IPollNotificationService>();
 
-RecurringJob.AddOrUpdate(
-    "NewPoll",
-    () => notificationService.SendNewPollNotificationAsync(null),
-    Cron.Daily);
+//RecurringJob.AddOrUpdate(
+//    "NewPoll",
+//    () => notificationService.SendNewPollNotificationAsync(null),
+//    Cron.Daily);
 
 
 app.MapControllers();

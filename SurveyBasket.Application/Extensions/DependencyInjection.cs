@@ -21,6 +21,7 @@ namespace SurveyBasket.Application.Extensions
             services.AddScoped<IResultsService, ResultsService>();
             services.AddScoped<IPollNotificationService, PollNotificationService>();
             services.AddScoped<IAccountService, AccountService>();
+            services.AddScoped<IRoleService, RoleService>();
 
             return services;
         }

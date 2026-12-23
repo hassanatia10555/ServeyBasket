@@ -1,6 +1,9 @@
-﻿using SurveyBasket.Application.Contracts.Account.ChangePassword;
+﻿using Microsoft.AspNetCore.Identity;
+using SurveyBasket.Application.Contracts.Account.ChangePassword;
 using SurveyBasket.Application.Contracts.Account.ForgetPassword;
 using SurveyBasket.Application.Contracts.Account.ResetPassword;
+using SurveyBasket.Domain.Constants;
+using SurveyBasket.Domain.Models;
 
 namespace SurveyBasket.WebApi.Controllers
 {
@@ -72,6 +75,14 @@ namespace SurveyBasket.WebApi.Controllers
             return result.IsSuccess ?
                 Ok("Token Revoked Successfuly.")
                : result.ToProblem();
+        }
+
+        [HttpGet]
+        [Route("test")]
+        public async Task<IActionResult> Test()
+        {
+            var passwordHasher = new PasswordHasher<ApplicationUser>();
+            return Ok(passwordHasher.HashPassword(null!, "Admin@123"));
         }
     }
 }

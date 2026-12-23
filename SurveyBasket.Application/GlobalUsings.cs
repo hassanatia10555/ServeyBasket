@@ -25,3 +25,4 @@ global using SurveyBasket.Domain.Errors;
 global using SurveyBasket.Domain.Interfaces;
 global using SurveyBasket.Domain.Models;
 global using System.Text;
+global using SurveyBasket.Application.Contracts.Roles;

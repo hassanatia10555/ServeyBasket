@@ -3,32 +3,8 @@
   "WorkspaceRootPath": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.webapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|solutionrelative:surveybasket.webapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.application\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|solutionrelative:surveybasket.application\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FCDF0239-C210-58DC-BBB4-90E386DB37B7}|SurveyBasket.Domain\\SurveyBasket.Domain.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.domain\\errors\\usererrors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCDF0239-C210-58DC-BBB4-90E386DB37B7}|SurveyBasket.Domain\\SurveyBasket.Domain.csproj|solutionrelative:surveybasket.domain\\errors\\usererrors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.webapi\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|solutionrelative:surveybasket.webapi\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.application\\interfaces\\iaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|solutionrelative:surveybasket.application\\interfaces\\iaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.application\\contracts\\account\\resetpassword\\resetpasswordrequestvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|solutionrelative:surveybasket.application\\contracts\\account\\resetpassword\\resetpasswordrequestvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.application\\contracts\\account\\resetpassword\\resetpasswordrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E982DC7B-F5E6-5CBE-8DD9-929798CE3D89}|SurveyBasket.Application\\SurveyBasket.Application.csproj|solutionrelative:surveybasket.application\\contracts\\account\\resetpassword\\resetpasswordrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|d:\\users\\hassan\\desktop\\my\\projects\\serveybasket\\surveybasket.webapi\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59759BB0-6BA7-A7A3-866E-85A6698A0A46}|SurveyBasket.WebApi\\SurveyBasket.WebApi.csproj|solutionrelative:surveybasket.webapi\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,36 +14,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UserErrors.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Domain\\Errors\\UserErrors.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.Domain\\Errors\\UserErrors.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Domain\\Errors\\UserErrors.cs*",
-              "RelativeToolTip": "SurveyBasket.Domain\\Errors\\UserErrors.cs*",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAQwAIAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T12:23:13.203Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.WebApi\\Controllers\\AuthController.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\AuthController.cs*",
-              "RelativeToolTip": "SurveyBasket.WebApi\\Controllers\\AuthController.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T12:12:17.174Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
@@ -86,71 +34,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ResetPasswordRequestValidator.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequestValidator.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequestValidator.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequestValidator.cs*",
-              "RelativeToolTip": "SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequestValidator.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAsAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "RolesController.cs",
+              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\RolesController.cs",
+              "RelativeDocumentMoniker": "SurveyBasket.WebApi\\Controllers\\RolesController.cs",
+              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\RolesController.cs*",
+              "RelativeToolTip": "SurveyBasket.WebApi\\Controllers\\RolesController.cs*",
+              "ViewState": "AgIAACMAAAAAAAAAAAAgwCoAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T12:08:33.267Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ResetPasswordRequest.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequest.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequest.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequest.cs*",
-              "RelativeToolTip": "SurveyBasket.Application\\Contracts\\Account\\ResetPassword\\ResetPasswordRequest.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T12:08:33.088Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.WebApi\\Controllers\\AccountController.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.WebApi\\Controllers\\AccountController.cs*",
-              "RelativeToolTip": "SurveyBasket.WebApi\\Controllers\\AccountController.cs*",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAxwBkAAAA+AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T11:57:33.452Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "IAccountService.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Interfaces\\IAccountService.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.Application\\Interfaces\\IAccountService.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Interfaces\\IAccountService.cs*",
-              "RelativeToolTip": "SurveyBasket.Application\\Interfaces\\IAccountService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T11:53:36.891Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AccountService.cs",
-              "DocumentMoniker": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Services\\AccountService.cs",
-              "RelativeDocumentMoniker": "SurveyBasket.Application\\Services\\AccountService.cs",
-              "ToolTip": "D:\\Users\\hassan\\Desktop\\My\\Projects\\ServeyBasket\\SurveyBasket.Application\\Services\\AccountService.cs*",
-              "RelativeToolTip": "SurveyBasket.Application\\Services\\AccountService.cs*",
-              "ViewState": "AgIAACAAAAAAAAAAAAAowGgAAAA0AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T11:45:21.054Z",
+              "WhenOpened": "2026-12-23T17:49:37.011Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

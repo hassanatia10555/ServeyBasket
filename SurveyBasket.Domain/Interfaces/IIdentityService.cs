@@ -11,8 +11,8 @@ namespace SurveyBasket.Domain.Interfaces
             bool isPersistent,
             bool lockoutOnFailure);
 
-        Task<IdentityResult> CreateAsync(ApplicationUser user,string password , CancellationToken cancellationToken);
-        Task<IEnumerable<ApplicationUser>> GetAllUsersAsync( CancellationToken cancellationToken);
+        Task<IdentityResult> CreateAsync(ApplicationUser user, string password, CancellationToken cancellationToken);
+        Task<IEnumerable<ApplicationUser>> GetAllUsersAsync(CancellationToken cancellationToken);
         Task<ApplicationUser?> FindByEmailAsync(string email, CancellationToken cancellationToken);
         Task<ApplicationUser?> FindByIdAsync(string userId, CancellationToken cancellationToken);
         Task<IdentityResult> UpdateAsync(ApplicationUser user, CancellationToken cancellationToken);

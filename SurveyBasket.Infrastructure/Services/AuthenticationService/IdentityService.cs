@@ -2,7 +2,7 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore.Query;
 
-namespace SurveyBasket.Infrastructure.Services.Authentication
+namespace SurveyBasket.Infrastructure.Services.AuthenticationService
 {
     public class IdentityService(
     SignInManager<ApplicationUser> signInManager,
@@ -74,13 +74,18 @@ namespace SurveyBasket.Infrastructure.Services.Authentication
                 .ExecuteUpdateAsync(setters, cancellationToken);
         }
 
-        public Task<string> GeneratePasswordResetTokenAsync(ApplicationUser user, CancellationToken cancellationToken)
-           => userManager.GeneratePasswordResetTokenAsync(user);
+        public async Task<string> GeneratePasswordResetTokenAsync(ApplicationUser user, CancellationToken cancellationToken)
+           => await userManager.GeneratePasswordResetTokenAsync(user);
 
-        public Task<IdentityResult> ResetPasswordAsync(ApplicationUser user, string token, string newPassword, CancellationToken cancellationToken)
-            => userManager.ResetPasswordAsync(user, token, newPassword);
+        public async Task<IdentityResult> ResetPasswordAsync(ApplicationUser user, string token, string newPassword, CancellationToken cancellationToken)
+            => await userManager.ResetPasswordAsync(user, token, newPassword);
 
-        public Task<IdentityResult> ChangePasswordAsync(ApplicationUser user, string currentPassword, string newPassword, CancellationToken cancellationToken)
-            => userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+        public async Task<IdentityResult> ChangePasswordAsync(ApplicationUser user, string currentPassword, string newPassword, CancellationToken cancellationToken)
+            => await userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+
+        public async Task<IEnumerable<string>> GetRolesAsync(ApplicationUser user)
+            => await userManager.GetRolesAsync(user);
+        public async Task<IdentityResult> AssignToRoleAsync(ApplicationUser user, string role)
+            => await userManager.AddToRoleAsync(user, role);
     }
 }

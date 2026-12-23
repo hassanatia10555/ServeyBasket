@@ -1,8 +1,13 @@
-﻿namespace SurveyBasket.WebApi.Controllers
+﻿using SurveyBasket.Domain.Constants;
+using SurveyBasket.Infrastructure.Services.AuthenticationService;
+
+namespace SurveyBasket.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
+    [HasPermission(Permissions.Results_Read)]
+
     public class ResultsController(IResultsService resultsService) : ControllerBase
     {
         private readonly IResultsService _resultsService = resultsService;
